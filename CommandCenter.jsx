@@ -369,8 +369,17 @@ useEffect(() => {
         throw new Error("Failed to fetch cameras");
       }
 
-      const data = await response.json();
-      setCameraRegistry(data);
+     
+const data = await response.json();
+
+setCameraRegistry(
+  Array.isArray(data)
+    ? data
+    : Array.isArray(data.cameras)
+      ? data.cameras
+      : []
+);
+
     } catch (error) {
       console.error("Camera loading error:", error);
     }
