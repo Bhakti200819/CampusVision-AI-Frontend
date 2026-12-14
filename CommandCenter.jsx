@@ -14,14 +14,22 @@ import {
 } from "recharts";
 const API_BASE_URL = "https://campusvision-ai-backend.onrender.com";
 
+
 const getAuthToken = () => {
   try {
+    const savedToken = localStorage.getItem("campusvision_token");
+
+    if (savedToken) {
+      return savedToken;
+    }
+
     const user = JSON.parse(
       localStorage.getItem("campusvision_user") || "{}"
     );
 
     return user.access_token || "";
-  } catch {
+  } catch (error) {
+    console.error("Auth token error:", error);
     return "";
   }
 };
