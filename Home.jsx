@@ -15,7 +15,7 @@ import "./Home.css";
 
 function Home() {
 
-  // Smooth scroll without changing HashRouter route
+  // Smooth scroll without changing the HashRouter route
   const scrollToSection = (e, sectionId) => {
     e.preventDefault();
 
@@ -29,8 +29,29 @@ function Home() {
     }
   };
 
+  // Safety handler: catches every in-page #section link inside Home,
+  // including links that may not have their own onClick handler.
+  const handleHomeAnchorClick = (e) => {
+    if (e.defaultPrevented) return;
+
+    const anchor = e.target.closest('a[href^="#"]');
+    if (!anchor) return;
+
+    const sectionId = anchor.getAttribute("href").slice(1);
+    if (!sectionId) return;
+
+    const section = document.getElementById(sectionId);
+    if (!section) return;
+
+    e.preventDefault();
+    section.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  };
+
   return (
-    <div className="cv-home" id="home">
+    <div className="cv-home" id="home" onClick={handleHomeAnchorClick}>
 
       {/* NAVBAR */}
       <nav className="cv-navbar">
