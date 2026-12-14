@@ -304,7 +304,6 @@ function DailyDetectionBarChart({ data }) {
     </div>
   );
 }
-
 export default function CommandCenter() {
   const [active, setActive] = useState("overview");
   const [range, setRange] = useState("24 HOURS");
